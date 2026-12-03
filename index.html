@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web mua bán trang phục online - Đỏ & Trắng</title>
+    <style>
+        :root {
+            --red-main: #c81e2b;
+            --red-dark: #99121d;
+            --red-soft: #fff1f2;
+            --red-border: #fecdd3;
+            --white: #ffffff;
+            --bg-page: #fffafa;
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+            --shadow: 0 4px 16px rgba(200, 30, 43, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(90deg, var(--red-dark) 0%, var(--red-main) 60%, #e11d48 100%);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .brand {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-badge {
+            background: var(--white);
+            color: var(--red-main);
+            padding: 3px 8px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: transparent;
+            color: var(--white);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .cart-btn {
+            background: var(--white);
+            color: var(--red-main);
+            border: none;
+            padding: 7px 14px;
+            border-radius: 99px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cart-badge {
+            background: var(--red-main);
+            color: var(--white);
+            border-radius: 50%;
+            padding: 2px 7px;
+            font-size: 0.75rem;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 20px auto;
+            padding: 0 16px;
+            flex: 1;
+        }
+
+        /* AUTH SCREEN */
+        .auth-container {
+            max-width: 850px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .panel {
+            background: var(--white);
+            border: 1.5px solid var(--red-border);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .panel h2 {
+            color: var(--red-main);
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+            border-bottom: 2px solid var(--red-soft);
+            padding-bottom: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.88rem;
+            margin-bottom: 4px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1.5px solid var(--red-border);
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--red-main);
+        }
+
+        .btn-red {
+            background: var(--red-main);
+            color: var(--white);
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .btn-red:hover {
+            background: var(--red-dark);
+        }
+
+        /* SEARCH BAR & DROPDOWN */
+        .search-section {
+            background: var(--white);
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid var(--red-border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-wrapper {
+            position: relative;
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 8px;
+            position: relative;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 2px solid var(--red-main);
+            border-radius: 6px;
+            outline: none;
+            font-size: 0.95rem;
+        }
+
+        .search-box input:focus {
+            box-shadow: 0 0 0 3px rgba(200, 30, 43, 0.15);
+        }
+
+        .search-dropdown {
+            position: absolute;
+            top: 105%;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            border: 1.5px solid var(--red-main);
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            max-height: 380px;
+            overflow-y: auto;
+            z-index: 99;
+            display: none;
+        }
+
+        .search-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--red-soft);
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .search-dropdown-item:hover {
+            background: var(--red-soft);
+        }
+
+        .search-dropdown-item img {
+            width: 44px;
+            height: 50px;
+            border-radius: 4px;
+            object-fit: cover;
+            background: #fff5f5;
+            border: 1px solid var(--red-border);
+            flex-shrink: 0;
+        }
+
+        .search-dropdown-info {
+            flex: 1;
+        }
+
+        .search-dropdown-name {
+            font-weight: bold;
+            font-size: 0.88rem;
+            color: var(--text-dark);
+        }
+
+        .search-dropdown-price {
+            font-size: 0.82rem;
+            color: var(--red-main);
+            font-weight: 800;
+        }
+
+        .search-dropdown-empty {
+            padding: 14px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--red-soft);
+            color: var(--red-dark);
+            border: 1px solid var(--red-border);
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--red-main);
+            color: var(--white);
+            border-color: var(--red-main);
+        }
+
+        /* PRODUCT SECTIONS */
+        .section-header {
+            margin: 24px 0 12px 0;
+            border-left: 5px solid var(--red-main);
+            padding-left: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-header h3 {
+            color: var(--red-dark);
+            font-size: 1.25rem;
+            text-transform: uppercase;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+            gap: 18px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border: 1px solid var(--red-border);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(200, 30, 43, 0.12);
+        }
+
+        .badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: var(--red-main);
+            color: var(--white);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .product-img-box {
+            height: 260px;
+            background: #fff5f5;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.25s ease;
+        }
+
+        .product-card:hover .product-img-box img {
+            transform: scale(1.03);
+        }
+
+        .product-info {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 6px;
+        }
+
+        .product-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            height: 38px;
+            overflow: hidden;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .price {
+            color: var(--red-main);
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .old-price {
+            color: var(--text-muted);
+            text-decoration: line-through;
+            font-size: 0.8rem;
+        }
+
+        .rating {
+            color: #f59e0b;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* CHỌN SIZE & SỐ LƯỢNG TRÊN THẺ SẢN PHẨM */
+        .variant-controls {
+            background: var(--red-soft);
+            border: 1px solid var(--red-border);
+            border-radius: 8px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .variant-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .size-group {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .size-chip {
+            padding: 2px 7px;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            border: 1px solid var(--red-border);
+            background: var(--white);
+            color: var(--text-dark);
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .size-chip.active {
+            background: var(--red-main);
+            color: var(--white);
+            border-color: var(--red-main);
+        }
+
+        .qty-box {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--red-border);
+            border-radius: 5px;
+            background: var(--white);
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            width: 24px;
+            height: 24px;
+            border: none;
+            background: var(--red-soft);
+            color: var(--red-dark);
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .qty-btn:hover {
+            background: var(--red-main);
+            color: var(--white);
+        }
+
+        .qty-input {
+            width: 38px;
+            height: 24px;
+            border: none;
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            outline: none;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: auto;
+            padding-top: 6px;
+        }
+
+        .btn-sm {
+            flex: 1;
+            padding: 7px;
+            font-size: 0.8rem;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            border: none;
+        }
+
+        .btn-buy-now {
+            background: var(--red-main);
+            color: var(--white);
+        }
+
+        .btn-add-cart {
+            background: var(--red-soft);
+            color: var(--red-dark);
+            border: 1px solid var(--red-border);
+        }
+
+        /* REVIEWS BOX */
+        .reviews-box {
+            margin-top: 4px;
+            border-top: 1px dashed var(--red-border);
+            padding-top: 6px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* TIMELINE TIẾN ĐỘ GIAO HÀNG */
+        .tracking-modal {
+            background: var(--white);
+            border: 2px solid var(--red-main);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 24px 0 10px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: #e5e7eb;
+            z-index: 1;
+        }
+
+        .timeline-progress {
+            position: absolute;
+            top: 15px;
+            left: 10%;
+            height: 3px;
+            background: var(--red-main);
+            z-index: 1;
+            transition: width 0.4s ease;
+        }
+
+        .step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 25%;
+        }
+
+        .step-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            color: #6b7280;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px auto;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 2px solid var(--white);
+        }
+
+        .step.active .step-icon {
+            background: var(--red-main);
+            color: var(--white);
+            border-color: var(--red-soft);
+        }
+
+        .step-text {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* TABLES */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            background: var(--white);
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--red-soft);
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: var(--red-soft);
+            color: var(--red-dark);
+            font-weight: bold;
+        }
+
+        .size-pill {
+            display: inline-block;
+            background: var(--red-soft);
+            color: var(--red-dark);
+            border: 1px solid var(--red-border);
+            padding: 2px 8px;
+            border-radius: 99px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .btn-del {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        footer {
+            background: var(--white);
+            border-top: 2px solid var(--red-border);
+            text-align: center;
+            padding: 16px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="brand" onclick="navigate('home')">
+                <span>Web mua bán trang phục online</span>
+                <span class="brand-badge">ĐỎ & TRẮNG</span>
+            </div>
+            <div class="nav-links" id="main-nav"></div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ -->
+        <div id="screen-auth" class="auth-container">
+            <div class="panel">
+                <h2>Đăng nhập tài khoản</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Tên đăng nhập / Email</label>
+                        <input type="text" id="login-user" value="thuydung" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mật khẩu</label>
+                        <input type="password" id="login-pass" value="123456" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Vai trò truy cập</label>
+                        <select id="login-role">
+                            <option value="customer">Khách hàng mua sắm</option>
+                            <option value="supplier">Nhà cung cấp sản phẩm</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-red">Đăng nhập ngay</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>Đăng ký tài khoản mới</h2>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>Họ và tên</label>
+                        <input type="text" id="reg-name" placeholder="Nguyễn Thị Thùy Dung" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="reg-email" placeholder="dung@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mật khẩu</label>
+                        <input type="password" id="reg-pass" placeholder="Tạo mật khẩu" required>
+                    </div>
+                    <button type="submit" class="btn-red">Tạo tài khoản</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 2. TRANG CHỦ BÁN HÀNG -->
+        <div id="screen-home" class="hidden">
+            <div class="search-section">
+                <div class="search-wrapper">
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="Nhập từ khóa (VD: Polo, Đầm, Vest, Áo khoác...)" oninput="handleInstantSearch(this.value)">
+                    </div>
+                    <div class="search-dropdown" id="search-dropdown"></div>
+                </div>
+                <div class="category-tabs">
+                    <button class="tab-btn active" onclick="filterCategory('All', this)">Tất cả (210)</button>
+                    <button class="tab-btn" onclick="filterCategory('Áo Nam', this)">Thời Trang Nam</button>
+                    <button class="tab-btn" onclick="filterCategory('Đầm & Váy', this)">Đầm & Váy</button>
+                    <button class="tab-btn" onclick="filterCategory('Áo Khoác', this)">Áo Khoác</button>
+                    <button class="tab-btn" onclick="filterCategory('Set Đồ', this)">Set Đồ</button>
+                </div>
+            </div>
+
+            <div id="search-result-title" class="hidden" style="margin: 10px 0 16px 0; color: var(--red-dark); font-weight: bold;"></div>
+
+            <div class="section-header" id="header-new">
+                <h3>Sản phẩm mới ra mắt</h3>
+            </div>
+            <div class="grid" id="grid-new"></div>
+
+            <div class="section-header" id="header-bestseller">
+                <h3>Sản phẩm bán chạy nhất</h3>
+            </div>
+            <div class="grid" id="grid-bestseller"></div>
+
+            <div class="section-header" id="header-sale">
+                <h3>Sản phẩm giảm giá HOT</h3>
+            </div>
+            <div class="grid" id="grid-sale"></div>
+        </div>
+
+        <!-- 3. TRANG GIỎ HÀNG -->
+        <div id="screen-cart" class="panel hidden">
+            <h2>Giỏ hàng của bạn</h2>
+            <div id="cart-table-wrapper"></div>
+        </div>
+
+        <!-- 4. TRANG LỊCH SỬ MUA HÀNG & TIẾN ĐỘ GIAO HÀNG -->
+        <div id="screen-history" class="panel hidden">
+            <h2>Lịch sử mua hàng &amp; Tiến độ giao hàng</h2>
+            <div id="history-content"></div>
+            <div id="tracking-detail-container"></div>
+        </div>
+
+        <!-- 5. TRANG NHÀ CUNG CẤP -->
+        <div id="screen-supplier" class="hidden">
+            <div class="panel" style="margin-bottom: 20px;">
+                <h2>Kênh Nhà Cung Cấp - Đăng Sản Phẩm Mới</h2>
+                <form onsubmit="handleSupplierAddProduct(event)" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+                    <div class="form-group">
+                        <label>Tên trang phục</label>
+                        <input type="text" id="sp-name" required placeholder="VD: Áo Blazer Đỏ Cao Cấp">
+                    </div>
+                    <div class="form-group">
+                        <label>Danh mục</label>
+                        <select id="sp-cat">
+                            <option value="Áo Nam">Thời Trang Nam</option>
+                            <option value="Đầm & Váy">Đầm & Váy</option>
+                            <option value="Áo Khoác">Áo Khoác</option>
+                            <option value="Set Đồ">Set Đồ</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Phân loại mục</label>
+                        <select id="sp-section">
+                            <option value="new">Sản phẩm mới</option>
+                            <option value="bestseller">Sản phẩm bán chạy</option>
+                            <option value="sale">Sản phẩm giảm giá</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Giá bán (VNĐ)</label>
+                        <input type="number" id="sp-price" required placeholder="350000">
+                    </div>
+                    <div class="form-group">
+                        <label>Link ảnh thực tế (tùy chọn)</label>
+                        <input type="text" id="sp-img" placeholder="sp1.png hoặc https://...">
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <button type="submit" class="btn-red">Đăng sản phẩm lên hệ thống</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>Quản lý kho hàng sản phẩm</h2>
+                <div style="max-height: 500px; overflow-y: auto;">
+                    <table id="supplier-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tên trang phục</th>
+                                <th>Danh mục</th>
+                                <th>Phân loại</th>
+                                <th>Giá bán</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        Web mua bán trang phục online • Tông màu Đỏ & Trắng • Hỗ trợ chọn Size &amp; Số lượng đặt hàng
+    </footer>
+
+    <script>
+        const AVAILABLE_SIZES = ["S", "M", "L", "XL"];
+        let currentUser = null;
+        // cart lưu theo khóa "productId__SIZE", ví dụ: "1__M": 2
+        let cart = {};
+        let orderHistory = [];
+        let allProducts = [];
+
+        const realProductCatalog = [
+            {
+                name: "Đầm Polo Kẻ Sọc Ngang Cổ Bẻ",
+                cat: "Đầm & Váy",
+                img: "sp1.png",
+                netImg: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Áo Len Đen Họa Tiết Ngôi Sao Trễ Vai",
+                cat: "Đầm & Váy",
+                img: "sp2.png",
+                netImg: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Set Áo Khoác Tweed Xanh Cốm & Quần Jean",
+                cat: "Set Đồ",
+                img: "sp3.png",
+                netImg: "https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Set Vest Tay Ngắn Xanh Than & Quần Ống Suông",
+                cat: "Set Đồ",
+                img: "sp4.png",
+                netImg: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Áo Thun Đen Form Rộng & Quần Jean Wash",
+                cat: "Áo Nam",
+                img: "sp5.png",
+                netImg: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Áo Sơ Mi Trắng Phối Nơ & Chân Váy Voan Đen",
+                cat: "Đầm & Váy",
+                img: "sp6.png",
+                netImg: "https://images.unsplash.com/photo-1612423284934-2850a4ea6b0f?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Áo Khoác Da Nâu Nhạt Khóa Kéo Cổ Bẻ",
+                cat: "Áo Khoác",
+                img: "sp7.png",
+                netImg: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Áo Khoác Da Nâu Đậm Hai Túi Hộp",
+                cat: "Áo Khoác",
+                img: "sp8.png",
+                netImg: "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Áo Polo Trắng Thể Thao Có Cổ",
+                cat: "Áo Nam",
+                img: "sp9.png",
+                netImg: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Áo Khoác Phượt Thể Thao Chống Gió Pro",
+                cat: "Áo Khoác",
+                img: "sp10.png",
+                netImg: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Đầm Dạ Hội Ren Trắng Dáng Dài Cao Cấp",
+                cat: "Đầm & Váy",
+                img: "sp11.png",
+                netImg: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Áo Sơ Mi Flannel Kẻ Ca-rô Đỏ Đen",
+                cat: "Áo Nam",
+                img: "sp12.png",
+                netImg: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Bộ Suit Nam Công Sở Màu Xanh Đen Lịch Lãm",
+                cat: "Set Đồ",
+                img: "sp13.png",
+                netImg: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Quần Short Denim Ống Rộng Xanh Nhạt",
+                cat: "Áo Nam",
+                img: "sp14.png",
+                netImg: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Bộ Đồ Rằn Ri Quân Đội Dã Ngoại Dày Dặn",
+                cat: "Set Đồ",
+                img: "sp15.png",
+                netImg: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        function handleImgError(imgEl, nextUrl, finalFallbackUrl) {
+            const stage = parseInt(imgEl.dataset.errStage || "0", 10);
+            if (stage === 0 && nextUrl) {
+                imgEl.dataset.errStage = "1";
+                imgEl.src = nextUrl;
+                return;
+            }
+            if (stage < 2) {
+                imgEl.dataset.errStage = "2";
+                imgEl.src = finalFallbackUrl || "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80";
+            }
+        }
+
+        function generate200Products() {
+            const reviewsList = [
+                "Vải mặc siêu mát, đúng như mô tả!",
+                "Màu sắc nổi bật, tôn dáng lắm.",
+                "Giao hàng nhanh, vừa vặn không cần sửa.",
+                "Chất liệu dày dặn, mặc lên sang trọng."
+            ];
+
+            const sections = ["new", "bestseller", "sale"];
+            let list = [];
+
+            for (let i = 1; i <= 210; i++) {
+                const item = realProductCatalog[(i - 1) % realProductCatalog.length];
+                const sec = sections[i % 3];
+                const basePrice = (Math.floor(Math.random() * 70) + 18) * 10000;
+                const isSale = sec === 'sale';
+                const disc = isSale ? Math.floor(Math.random() * 20) + 10 : 0;
+                const curPrice = isSale ? Math.floor(basePrice * (100 - disc) / 100) : basePrice;
+
+                list.push({
+                    id: i,
+                    name: `${item.name} #${i}`,
+                    category: item.cat,
+                    section: sec,
+                    price: curPrice,
+                    oldPrice: isSale ? basePrice : 0,
+                    discount: isSale ? `-${disc}%` : "",
+                    rating: (4.2 + Math.random() * 0.7).toFixed(1),
+                    reviewsCount: Math.floor(Math.random() * 50) + 10,
+                    reviewText: reviewsList[i % reviewsList.length],
+                    img: item.img,
+                    netImg: item.netImg,
+                    fallback: item.fallback,
+                    selectedSize: "M",
+                    selectedQty: 1
+                });
+            }
+            return list;
+        }
+
+        function setProductSize(productId, size, btnEl) {
+            const p = allProducts.find(x => x.id === productId);
+            if (!p) return;
+            p.selectedSize = size;
+            const parent = btnEl.closest('.size-group');
+            if (parent) {
+                parent.querySelectorAll('.size-chip').forEach(b => b.classList.remove('active'));
+            }
+            btnEl.classList.add('active');
+        }
+
+        function stepCardQty(productId, delta) {
+            const p = allProducts.find(x => x.id === productId);
+            if (!p) return;
+            const nextQty = Math.max(1, Math.min(99, (p.selectedQty || 1) + delta));
+            p.selectedQty = nextQty;
+            const inputEl = document.getElementById(`card-qty-${productId}`);
+            if (inputEl) inputEl.value = nextQty;
+        }
+
+        function onCardQtyInput(productId, rawVal) {
+            const p = allProducts.find(x => x.id === productId);
+            if (!p) return;
+            const parsed = parseInt(rawVal, 10);
+            p.selectedQty = (!isNaN(parsed) && parsed >= 1) ? Math.min(99, parsed) : 1;
+        }
+
+        function navigate(screenId) {
+            if (!currentUser && screenId !== 'auth') {
+                alert("Vui lòng đăng nhập trước khi mua sắm!");
+                screenId = 'auth';
+            }
+
+            ['auth', 'home', 'cart', 'history', 'supplier'].forEach(s => {
+                document.getElementById('screen-' + s).classList.add('hidden');
+            });
+
+            document.getElementById('screen-' + screenId).classList.remove('hidden');
+
+            if (screenId === 'home') renderHomeProducts();
+            if (screenId === 'cart') renderCart();
+            if (screenId === 'history') renderHistory();
+            if (screenId === 'supplier') renderSupplierTable();
+        }
+
+        function updateHeaderNav() {
+            const nav = document.getElementById('main-nav');
+            if (!currentUser) {
+                nav.innerHTML = `<button class="nav-btn" onclick="navigate('auth')">Đăng nhập / Đăng ký</button>`;
+                return;
+            }
+
+            const cartCount = Object.values(cart).reduce((a, b) => a + b, 0);
+
+            if (currentUser.role === 'customer') {
+                nav.innerHTML = `
+                    <button class="nav-btn" onclick="navigate('home')">Trang chủ mua sắm</button>
+                    <button class="nav-btn" onclick="navigate('history')">Lịch sử &amp; Tiến độ giao hàng</button>
+                    <button class="cart-btn" onclick="navigate('cart')">
+                        Giỏ hàng <span class="cart-badge">${cartCount}</span>
+                    </button>
+                    <span style="font-size:0.85rem; color:#fff; margin-left:8px;">Chào, <b>${currentUser.name}</b></span>
+                    <button class="nav-btn" onclick="handleLogout()" style="background:rgba(0,0,0,0.2);">Đăng xuất</button>
+                `;
+            } else {
+                nav.innerHTML = `
+                    <button class="nav-btn" onclick="navigate('supplier')">Kênh Nhà Cung Cấp</button>
+                    <button class="nav-btn" onclick="navigate('home')">Xem trang bán hàng</button>
+                    <span style="font-size:0.85rem; color:#fff; margin-left:8px;">Nhà cung cấp: <b>${currentUser.name}</b></span>
+                    <button class="nav-btn" onclick="handleLogout()" style="background:rgba(0,0,0,0.2);">Đăng xuất</button>
+                `;
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-user').value;
+            const r = document.getElementById('login-role').value;
+            currentUser = { name: u, role: r };
+            updateHeaderNav();
+            navigate(r === 'supplier' ? 'supplier' : 'home');
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value;
+            currentUser = { name: name, role: 'customer' };
+            alert("Đăng ký thành công!");
+            updateHeaderNav();
+            navigate('home');
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            updateHeaderNav();
+            navigate('auth');
+        }
+
+        function handleInstantSearch(keyword) {
+            const dropdown = document.getElementById('search-dropdown');
+            const cleanKw = keyword.trim().toLowerCase();
+
+            if (!cleanKw) {
+                dropdown.style.display = 'none';
+                dropdown.innerHTML = '';
+                renderHomeProducts();
+                return;
+            }
+
+            const matches = allProducts.filter(p =>
+                p.name.toLowerCase().includes(cleanKw) ||
+                p.category.toLowerCase().includes(cleanKw)
+            );
+
+            if (matches.length > 0) {
+                dropdown.innerHTML = matches.slice(0, 8).map(p => `
+                    <div class="search-dropdown-item" onclick="selectSearchItem('${p.name.replace(/'/g, "\\'")}')">
+                        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="handleImgError(this, '${p.netImg}', '${p.fallback}')">
+                        <div class="search-dropdown-info">
+                            <div class="search-dropdown-name">${p.name}</div>
+                            <div class="search-dropdown-price">${p.price.toLocaleString('vi-VN')}đ</div>
+                        </div>
+                        <span style="font-size:0.75rem; color:var(--text-muted);">${p.category}</span>
+                    </div>
+                `).join('');
+            } else {
+                dropdown.innerHTML = `<div class="search-dropdown-empty">Không tìm thấy sản phẩm nào liên quan đến "<b>${keyword}</b>"</div>`;
+            }
+
+            dropdown.style.display = 'block';
+            renderHomeProducts();
+        }
+
+        function selectSearchItem(productName) {
+            document.getElementById('search-input').value = productName;
+            document.getElementById('search-dropdown').style.display = 'none';
+            renderHomeProducts();
+        }
+
+        document.addEventListener('click', function(e) {
+            const wrapper = document.querySelector('.search-wrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                document.getElementById('search-dropdown').style.display = 'none';
+            }
+        });
+
+        let activeCategory = 'All';
+
+        function filterCategory(cat, btn) {
+            activeCategory = cat;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderHomeProducts();
+        }
+
+        function renderHomeProducts() {
+            const kw = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+            const resultTitle = document.getElementById('search-result-title');
+
+            const match = p => (activeCategory === 'All' || p.category === activeCategory) &&
+                              (!kw || p.name.toLowerCase().includes(kw) || p.category.toLowerCase().includes(kw));
+
+            const newList = allProducts.filter(p => p.section === 'new' && match(p));
+            const bestList = allProducts.filter(p => p.section === 'bestseller' && match(p));
+            const saleList = allProducts.filter(p => p.section === 'sale' && match(p));
+
+            const totalMatches = newList.length + bestList.length + saleList.length;
+
+            if (kw) {
+                resultTitle.classList.remove('hidden');
+                resultTitle.innerHTML = `🔍 Tìm thấy <b>${totalMatches}</b> sản phẩm liên quan đến từ khóa "<span>${kw}</span>"`;
+            } else {
+                resultTitle.classList.add('hidden');
+            }
+
+            document.getElementById('grid-new').innerHTML = newList.length > 0
+                ? newList.map(renderCardHtml).join('')
+                : `<p style="color:var(--text-muted); padding:10px 0;">Không có sản phẩm nào trong mục này.</p>`;
+
+            document.getElementById('grid-bestseller').innerHTML = bestList.length > 0
+                ? bestList.map(renderCardHtml).join('')
+                : `<p style="color:var(--text-muted); padding:10px 0;">Không có sản phẩm nào trong mục này.</p>`;
+
+            document.getElementById('grid-sale').innerHTML = saleList.length > 0
+                ? saleList.map(renderCardHtml).join('')
+                : `<p style="color:var(--text-muted); padding:10px 0;">Không có sản phẩm nào trong mục này.</p>`;
+        }
+
+        function renderCardHtml(p) {
+            const sizeButtons = AVAILABLE_SIZES.map(sz =>
+                `<button type="button" class="size-chip ${p.selectedSize === sz ? 'active' : ''}" onclick="setProductSize(${p.id}, '${sz}', this)">${sz}</button>`
+            ).join('');
+
+            return `
+                <div class="product-card">
+                    ${p.discount ? `<div class="badge">${p.discount}</div>` : ''}
+                    <div class="product-img-box">
+                        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="handleImgError(this, '${p.netImg}', '${p.fallback}')">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">${p.name}</div>
+                        <div class="rating">★ ${p.rating} (${p.reviewsCount} đánh giá)</div>
+                        <div class="price-row">
+                            <span class="price">${p.price.toLocaleString('vi-VN')}đ</span>
+                            ${p.oldPrice ? `<span class="old-price">${p.oldPrice.toLocaleString('vi-VN')}đ</span>` : ''}
+                        </div>
+
+                        <div class="variant-controls">
+                            <div class="variant-row">
+                                <span>Size:</span>
+                                <div class="size-group">${sizeButtons}</div>
+                            </div>
+                            <div class="variant-row">
+                                <span>Số lượng:</span>
+                                <div class="qty-box">
+                                    <button type="button" class="qty-btn" onclick="stepCardQty(${p.id}, -1)">-</button>
+                                    <input type="number" id="card-qty-${p.id}" class="qty-input" min="1" max="99" value="${p.selectedQty || 1}" onchange="onCardQtyInput(${p.id}, this.value)">
+                                    <button type="button" class="qty-btn" onclick="stepCardQty(${p.id}, 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="reviews-box">💬 <i>"${p.reviewText}"</i></div>
+                        <div class="card-actions">
+                            <button type="button" class="btn-sm btn-add-cart" onclick="addToCart(${p.id})">+ Giỏ hàng</button>
+                            <button type="button" class="btn-sm btn-buy-now" onclick="buyNow(${p.id})">Mua ngay</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function addToCart(id, silent = false) {
+            const p = allProducts.find(x => x.id === id);
+            if (!p) return;
+            const inputEl = document.getElementById(`card-qty-${id}`);
+            const rawQty = inputEl ? parseInt(inputEl.value, 10) : (p.selectedQty || 1);
+            const qty = (!isNaN(rawQty) && rawQty >= 1) ? Math.min(99, rawQty) : 1;
+            const size = p.selectedSize || "M";
+            const key = `${id}__${size}`;
+
+            cart[key] = (cart[key] || 0) + qty;
+            updateHeaderNav();
+            if (!silent) {
+                alert(`Đã thêm ${qty} sản phẩm "${p.name}" (Size ${size}) vào giỏ hàng!`);
+            }
+        }
+
+        function buyNow(id) {
+            addToCart(id, true);
+            navigate('cart');
+        }
+
+        function updateCartItemQty(key, delta) {
+            if (!cart[key]) return;
+            const nextQty = cart[key] + delta;
+            if (nextQty <= 0) {
+                delete cart[key];
+            } else {
+                cart[key] = Math.min(99, nextQty);
+            }
+            updateHeaderNav();
+            renderCart();
+        }
+
+        function removeCartItem(key) {
+            delete cart[key];
+            updateHeaderNav();
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-table-wrapper');
+            const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
+
+            if (entries.length === 0) {
+                container.innerHTML = "<p style='padding:20px 0;'>Giỏ hàng đang trống.</p>";
+                return;
+            }
+
+            let total = 0;
+            let totalItems = 0;
+
+            let rows = entries.map(([key, qty]) => {
+                const [idStr, size = "M"] = key.split("__");
+                const p = allProducts.find(x => x.id == idStr);
+                if (!p) return "";
+                const subtotal = p.price * qty;
+                total += subtotal;
+                totalItems += qty;
+
+                return `
+                    <tr>
+                        <td><b>${p.name}</b></td>
+                        <td><span class="size-pill">Size ${size}</span></td>
+                        <td>${p.price.toLocaleString('vi-VN')}đ</td>
+                        <td>
+                            <div class="qty-box">
+                                <button type="button" class="qty-btn" onclick="updateCartItemQty('${key}', -1)">-</button>
+                                <input type="text" class="qty-input" readonly value="${qty}">
+                                <button type="button" class="qty-btn" onclick="updateCartItemQty('${key}', 1)">+</button>
+                            </div>
+                        </td>
+                        <td style="color:var(--red-main); font-weight:bold;">${subtotal.toLocaleString('vi-VN')}đ</td>
+                        <td><button type="button" class="btn-del" onclick="removeCartItem('${key}')">Xóa</button></td>
+                    </tr>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th>Size</th>
+                            <th>Đơn giá</th>
+                            <th>Số lượng</th>
+                            <th>Thành tiền</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>${rows}</tbody>
+                </table>
+                <div style="margin-top:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                    <h3 style="color:var(--red-main);">Tổng (${totalItems} món): ${total.toLocaleString('vi-VN')}đ</h3>
+                    <button type="button" class="btn-red" style="width:auto; padding:10px 24px;" onclick="checkout(${total}, ${totalItems})">Đặt hàng &amp; Giao hàng</button>
+                </div>
+            `;
+        }
+
+        function checkout(totalAmount, itemsCount) {
+            const newOrder = {
+                id: "DH" + Math.floor(Math.random() * 899999 + 100000),
+                date: new Date().toLocaleString('vi-VN'),
+                itemsCount: itemsCount,
+                total: totalAmount,
+                step: 2
+            };
+            orderHistory.unshift(newOrder);
+            cart = {};
+            updateHeaderNav();
+            alert("Đặt hàng thành công! Mã đơn: " + newOrder.id);
+            navigate('history');
+        }
+
+        function renderHistory() {
+            const container = document.getElementById('history-content');
+            document.getElementById('tracking-detail-container').innerHTML = '';
+
+            if (orderHistory.length === 0) {
+                orderHistory = [
+                    { id: "DH982314", date: "03/12/2026, 14:20", itemsCount: 2, total: 680000, step: 3 },
+                    { id: "DH554109", date: "28/11/2026, 09:15", itemsCount: 1, total: 345000, step: 4 }
+                ];
+            }
+
+            let rows = orderHistory.map((o, idx) => `
+                <tr>
+                    <td><b>${o.id}</b></td>
+                    <td>${o.date}</td>
+                    <td>${o.itemsCount} trang phục</td>
+                    <td style="color:var(--red-main); font-weight:bold;">${o.total.toLocaleString('vi-VN')}đ</td>
+                    <td>
+                        <button type="button" class="tab-btn" onclick="showOrderTracking(${idx})">Xem tiến độ giao hàng 🚚</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            container.innerHTML = `
+                <table>
+                    <thead><tr><th>Mã đơn hàng</th><th>Thời gian đặt</th><th>Số lượng</th><th>Tổng tiền</th><th>Thao tác</th></tr></thead>
+                    <tbody>${rows}</tbody>
+                </table>
+            `;
+        }
+
+        function showOrderTracking(idx) {
+            const order = orderHistory[idx];
+            const stepsText = ["Đã xác nhận", "Đang đóng gói", "Đang vận chuyển", "Giao thành công"];
+            const currentStep = order.step;
+            const progressWidth = ((currentStep - 1) / 3) * 80;
+
+            let stepsHtml = stepsText.map((st, i) => {
+                const isActive = (i + 1) <= currentStep;
+                return `
+                    <div class="step ${isActive ? 'active' : ''}">
+                        <div class="step-icon">${isActive ? '✓' : (i + 1)}</div>
+                        <div class="step-text">${st}</div>
+                    </div>
+                `;
+            }).join('');
+
+            const trackBox = `
+                <div class="tracking-modal">
+                    <h3 style="color:var(--red-main);">Trạng thái đơn hàng: ${order.id}</h3>
+                    <p style="font-size:0.85rem; color:var(--text-muted);">Đơn vị vận chuyển: <b>NhanhExpress</b> • Mã vận đơn: <b>NX8829102VN</b></p>
+
+                    <div class="timeline">
+                        <div class="timeline-progress" style="width: ${progressWidth}%;"></div>
+                        ${stepsHtml}
+                    </div>
+                    <div style="background:var(--red-soft); padding:10px; border-radius:6px; font-size:0.88rem; color:var(--red-dark); margin-top:12px;">
+                        📌 <b>Cập nhật mới nhất:</b> ${currentStep === 4 ? 'Đơn hàng đã được giao thành công tới quý khách.' : 'Kiện hàng đang trên đường trung chuyển tới địa chỉ nhận hàng.'}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('tracking-detail-container').innerHTML = trackBox;
+        }
+
+        function handleSupplierAddProduct(e) {
+            e.preventDefault();
+            const name = document.getElementById('sp-name').value;
+            const cat = document.getElementById('sp-cat').value;
+            const sec = document.getElementById('sp-section').value;
+            const price = parseInt(document.getElementById('sp-price').value);
+            const customImg = document.getElementById('sp-img').value.trim();
+
+            const defaultItem = realProductCatalog.find(x => x.cat === cat) || realProductCatalog[0];
+            const newId = allProducts.length + 1;
+
+            allProducts.unshift({
+                id: newId,
+                name: `${name} #${newId}`,
+                category: cat,
+                section: sec,
+                price: price,
+                oldPrice: 0,
+                discount: "",
+                rating: "5.0",
+                reviewsCount: 1,
+                reviewText: "Sản phẩm mới ra mắt!",
+                img: customImg || defaultItem.img,
+                netImg: customImg || defaultItem.netImg,
+                fallback: defaultItem.fallback,
+                selectedSize: "M",
+                selectedQty: 1
+            });
+
+            document.getElementById('sp-img').value = '';
+            alert("Đã thêm sản phẩm mới thành công!");
+            renderSupplierTable();
+        }
+
+        function renderSupplierTable() {
+            const tbody = document.querySelector('#supplier-table tbody');
+            tbody.innerHTML = allProducts.map(p => `
+                <tr>
+                    <td>#${p.id}</td>
+                    <td><b>${p.name}</b></td>
+                    <td>${p.category}</td>
+                    <td>${p.section === 'new' ? 'Sản phẩm mới' : p.section === 'bestseller' ? 'Bán chạy' : 'Giảm giá'}</td>
+                    <td style="color:var(--red-main); font-weight:bold;">${p.price.toLocaleString('vi-VN')}đ</td>
+                </tr>
+            `).join('');
+        }
+
+        allProducts = generate200Products();
+        updateHeaderNav();
+    </script>
+</body>
+</html>
